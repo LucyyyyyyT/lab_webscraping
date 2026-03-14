@@ -54,4 +54,4 @@ python ebay-dl.py "stuffed animals" --csv
 
 ## Course Project 
 
-Course project repository:
+Course project repository: https://github.com/mikeizbicki/cmc-csci040/tree/2026spring/project_02_webscraping 
