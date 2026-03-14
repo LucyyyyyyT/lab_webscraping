@@ -3,6 +3,7 @@ import requests
 import json
 from playwright.sync_api import sync_playwright
 from bs4 import BeautifulSoup
+import csv
 
 
 
@@ -130,50 +131,35 @@ for page_number in range(1,int(args.num_pages)+1):
 
             elif 'shipping' in row_text or 'delivery' in row_text:
                 shipping = shipping_fxn(row.text)
-        
         items.append({
-            'name':name, 
-            'price':price,
-            'status': status, 
-            'shipping':shipping, 
-            'free_returns': free_returns,
-            'items_sold':items_sold
-        })
-
-filename = args.search_term + '.json'
-with open(filename, 'w') as f:
-    json.dump(items, f, indent=4)
-print(f'Saved {len(items)} iems to {filename}')
+                "name": name,
+                "price": price,
+                "status": status,
+                "shipping": shipping,
+                "free_returns": free_returns,
+                "items_sold": items_sold
+            })
+filename_base = args.search_term.replace(" ", "_")
 
 if args.csv:
     filename = filename_base + ".csv"
 
     with open(filename, "w", newline="") as f:
-        writer = csv.DicWriter(f, filename=[
-            "name",
-            "price",
-            "status", 
-            "shipping",
-            "free_returns", 
-            "items_sold" 
+            writer = csv.DictWriter(f, fieldnames=[
+                "name",
+                "price",
+                "status",
+                "shipping",
+                "free_returns",
+                "items_sold"
             ])
-        writer.writeheader()
-        writer.writerow(items)
-                
+            writer.writeheader()
+            writer.writerows(items)
+
 else:
-    filname = filename_base + ".json"
-            
-    with open(filename, "w") as f:
-        json.dump(items, f, indent=4)
-        print(f"{len(items)}) items saved to {filename}") 
+        filename = filename_base + ".json"
 
-    
+        with open(filename, "w") as f:
+            json.dump(items, f, indent=4)
 
-
-
-
-
-                
-    
-        
-
+print(f"{len(items)} items saved to {filename}")
