@@ -143,7 +143,33 @@ for page_number in range(1,int(args.num_pages)+1):
 filename = args.search_term + '.json'
 with open(filename, 'w') as f:
     json.dump(items, f, indent=4)
-print(f'Saved {len(items)} iems to {filename}')                
+print(f'Saved {len(items)} iems to {filename}')
+
+if args.csv:
+    filename = filename_base + ".csv"
+
+    with open(filename, "w", newline="") as f:
+        writer = csv.DicWriter(f, filename=[
+            "name",
+            "price",
+            "status", 
+            "shipping",
+            "free_returns", 
+            "items_sold" 
+            ])
+        writer.writeheader()
+        writer.writerow(items)
+                
+else:
+    filname = filename_base + ".json"
+            
+    with open(filename, "w") as f:
+        json.dump(items, f, indent=4)
+        print(f"{len(items)}) items saved to {filename}") 
+
+    
+
+
 
 
 
